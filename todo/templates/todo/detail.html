@@ -1,31 +1,24 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="ja">
+{% extends 'todo/base.html' %}
 
-  <head>
-    <title>To Do Application</title>
-    <meta charset="UTF-8">
-    <meta name="author" content="INIAD">
-  </head>
-
-  <body>
-    <h1>{{ task.title }}</h1>
-    <ul>
-      <li>Posted at: {{ task.posted_at }}</li>
-      {% if task.due_at %}
-      <li>Due at: {{ task.due_at }}</li>
-      {% endif %}
-      {% if task.completed %}
-      <li>Status: Completed</li>
-      {% else %}
-      <li>Status: Not Completed</li>
-      {% endif %}
-    </ul>
-
-    <div>
-      <a href="{% url 'index' %}">Top</a>
-      | <a href="{% url 'update' task.id %}">Edit</a>
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card card-soft">
+      <div class="card-body">
+        <h1 class="h3 mb-3">{{ task.title }}</h1>
+        <ul class="list-group list-group-flush mb-4">
+          <li class="list-group-item">投稿日時: {{ task.posted_at }}</li>
+          {% if task.due_at %}
+          <li class="list-group-item">期限: {{ task.due_at }}</li>
+          {% endif %}
+          <li class="list-group-item">状態: {% if task.completed %}完了{% else %}未完了{% endif %}</li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-secondary" href="{% url 'index' %}">一覧へ戻る</a>
+          <a class="btn btn-primary" href="{% url 'update' task.id %}">編集</a>
+        </div>
+      </div>
     </div>
-  </body>
-
-</html>
+  </div>
+</div>
+{% endblock %}
