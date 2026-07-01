@@ -54,6 +54,15 @@ class TaskModelTestCase(TestCase):
         self.assertFalse(task.is_overdue(current))
 
 
+class BootstrapTemplateTestCase(TestCase):
+    def test_index_page_includes_bootstrap_assets(self):
+        response = self.client.get('/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'bootstrap.min.css')
+        self.assertContains(response, 'bootstrap.bundle.min.js')
+
+
 class TodoViewTestCase(TestCase):
     def test_index_get(self):
         client = Client()
